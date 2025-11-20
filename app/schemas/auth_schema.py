@@ -1,29 +1,23 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel
+from typing import Optional
 
-# User Registration Input
+# Base schema for credentials
+class Token(BaseModel):
+    """Schema for the returned JWT token."""
+    access_token: str
+    token_type: str
+
+class TokenData(BaseModel):
+    """Internal schema to hold data extracted from the token."""
+    user_id: Optional[int] = None
+
 class UserRegister(BaseModel):
-    name: str
-    email: EmailStr
-    password: str
-
-    class Config:
-        from_attributes = True
-
-
-# User Login Input
-class UserLogin(BaseModel):
-    email: EmailStr
-    password: str
-
-    class Config:
-        from_attributes = True
-
-
-# Response Schema (what API returns)
-class UserResponse(BaseModel):
-    id: int
+    """Schema for user registration request body."""
     name: str
     email: str
+    password: str
 
-    class Config:
-        from_attributes = True
+class UserLogin(BaseModel):
+    """Schema for user login request body."""
+    email: str
+    password: str
